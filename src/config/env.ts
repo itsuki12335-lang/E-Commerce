@@ -18,7 +18,7 @@ const EnvSchema = z.object({
       (data) =>
         data.startsWith("postgres://") || data.startsWith("postgresql://"),
       {
-        error: "DB_DATABASE_URL must  start with postgres:// or postgresql://",
+        error: "DB_DATABASE_URL must start with postgres:// or postgresql://",
       },
     ),
 });
