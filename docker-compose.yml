@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17-alpine 
+    container_name: postgres_E_Commerce
+    environment: 
+      POSTGRES_USER: khanamadmin
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
