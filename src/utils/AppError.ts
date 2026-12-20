@@ -31,5 +31,6 @@ export class AppError extends Error {
     this.isOperational = true;
     this.errors = options.errors;
     Object.setPrototypeOf(this, new.target.prototype);
+    Error.captureStackTrace?.(this, new.target);
   }
 }
