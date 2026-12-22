@@ -2,7 +2,7 @@ import "dotenv/config";
 import { z } from "zod";
 
 /* 
-Tập hợp 1 mảng các object trong file .env
+1 object trong file .env
 Lưu ý , tất cả các data trong file .env đều ở dạng chuỗi nên PORT dùng
 .coerce.type : ngầm hiểu là parse input thành data type được chấm ở sau
 ở đây set min max ngầm giới hạn port từ 1 đến 65535 
@@ -17,7 +17,9 @@ const EnvSchema = z.object({
     .refine(
       (data) =>
         data.startsWith("postgres://") || data.startsWith("postgresql://"),
-      { error: "URL must be start with postgres:// or postgresql://" },
+      {
+        error: "DB_DATABASE_URL must start with postgres:// or postgresql://",
+      },
     ),
 });
 /*
@@ -33,4 +35,4 @@ if (!validateEnv.success) {
   console.error(z.flattenError(validateEnv.error).fieldErrors);
   process.exit(1);
 }
-export const env = Object.freeze(validateEnv);
+export const env = Object.freeze(validateEnv.data);
