@@ -54,10 +54,20 @@ export const errorHandlerMiddleware = (
   }
   // Đoạn dưới xử lí lỗi từ bên ngoài mà hệ thống ko bắt được . Có thể là rớt mạng , mất kết nối
   // db ...
-  err instanceof SyntaxError && // Kiểm tra xem input từ client có hợp lệ không
+  if (
+    err instanceof SyntaxError && // Kiểm tra xem input từ client có hợp lệ không
     "status" in err &&
     err.status === 400 &&
-    "body" in err;
+    "body" in err
+  ) {
+    return sendProblem(res, {
+      status: 400,
+      title: "Bad Request",
+      detail: "Invalid JSON payload",
+      type: "about:blank",
+      instance: req.originalUrl,
+    });
+  }
   const isProd = env.NODE_ENV === "production";
   console.error(err); // In lỗi cho dev
   const result: ProblemDetails = {
