@@ -21,6 +21,8 @@ const EnvSchema = z.object({
         error: "DB_DATABASE_URL must start with postgres:// or postgresql://",
       },
     ),
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default("15m"),
 });
 /*
 EnvSchema là 1 bản thiết kế cho file env
